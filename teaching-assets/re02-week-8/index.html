@@ -99,7 +99,6 @@
   <input type="search" id="q" placeholder="Search the slides" aria-label="Search the slides">
   <button id="btnToc" aria-pressed="false">Contents</button>
   <button id="btnRes" aria-pressed="false" hidden>Resources</button>
-  <button id="btnNotes" aria-pressed="false">Lecturer notes</button>
 </header>
 
 <div class="lecture-nav" id="lecture-nav"></div>
@@ -107,8 +106,7 @@
 <div class="track"><i id="bar"></i></div>
 
 <p class="hint">
-  Arrow keys move between slides. <kbd>C</kbd> opens the contents, <kbd>R</kbd> the resources, and <kbd>N</kbd> the lecturer notes,
-  both beside the slide. <kbd>/</kbd> jumps to the search box, which looks inside the text of all 67 slides.
+  Arrow keys move between slides. <kbd>C</kbd> opens the contents, and <kbd>R</kbd> the resources, both beside the slide. <kbd>/</kbd> jumps to the search box, which looks inside the text of all the slides.
   Every slide has its own address, so a link such as <code>#23</code> opens there.
 </p>
 
@@ -216,7 +214,6 @@ function showPanel(kind){
   el('panel').hidden = !panel;
   el('stage').classList.toggle('with-panel', !!panel);
   el('btnToc').setAttribute('aria-pressed', String(panel === 'toc'));
-  el('btnNotes').setAttribute('aria-pressed', String(panel === 'notes'));
   el('btnRes').setAttribute('aria-pressed', String(panel === 'res'));
   if (panel === 'res') el('panelBody').innerHTML = resHtml();
   if (panel === 'toc') el('panelBody').innerHTML = tocHtml();
@@ -251,14 +248,13 @@ fetch('slides.json').then(r => r.json()).then(data => {
   });
   try {
     const saved = localStorage.getItem('re02w8-panel');
-    if (saved === 'toc' || saved === 'notes') showPanel(saved);
+    if (saved === 'toc') showPanel(saved);
   } catch(e) {}
 });
 
 el('prev').onclick = () => go(-1);
 el('next').onclick = () => go(1);
 el('btnToc').onclick = () => showPanel('toc');
-el('btnNotes').onclick = () => showPanel('notes');
 el('btnRes').onclick = () => showPanel('res');
 
 // the button appears only where the bundle actually carries resources
@@ -276,7 +272,6 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'End'){ i = S.length-1; draw(); }
   else if (e.key === 'c' || e.key === 'C') showPanel('toc');
   else if (e.key === 'r' || e.key === 'R'){ if (!el('btnRes').hidden) showPanel('res'); }
-  else if (e.key === 'n' || e.key === 'N') showPanel('notes');
   else if (e.key === 'Escape' && panel) showPanel(panel);
 });
 </script>

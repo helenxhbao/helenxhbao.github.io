@@ -1,16 +1,6 @@
 {
  "groups": [
   {
-   "title": "Slides",
-   "items": [
-    {
-     "label": "PDF of the slides",
-     "href": "slides.pdf",
-     "kind": "PDF"
-    }
-   ]
-  },
-  {
    "title": "Reading",
    "items": [
     {
