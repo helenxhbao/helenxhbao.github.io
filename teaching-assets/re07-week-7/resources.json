@@ -9,26 +9,6 @@
      "kind": "PDF"
     }
    ]
-  },
-  {
-   "title": "Interactive pages",
-   "items": [
-    {
-     "label": "Fibre Roll-Out, Take-Up and the Break-Even Price",
-     "href": "fibre-rollout.html",
-     "kind": "web page"
-    },
-    {
-     "label": "Tenants per Tower, Operating Leverage and the Return on Capital",
-     "href": "tower-tenancy.html",
-     "kind": "web page"
-    },
-    {
-     "label": "Falling Prices, Growing Demand and the Life of a Capacity Asset",
-     "href": "capacity-price-fall.html",
-     "kind": "web page"
-    }
-   ]
   }
  ]
 }
